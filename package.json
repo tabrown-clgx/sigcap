@@ -1,0 +1,12 @@
+{
+  "name": "sigcap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "precompute": "node scripts/precompute.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^3.0.0",
+    "onnxruntime-node": "^1.21.0"
+  }
+}

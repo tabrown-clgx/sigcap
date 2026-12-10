@@ -1,0 +1,332 @@
+[
+ {
+  "image": "examples/living-room.webp",
+  "scores": [
+   {
+    "caption": "A modern living room with some light shining in.",
+    "prob": 0.14816,
+    "match": 0.16835
+   },
+   {
+    "caption": "Sunlight is coming in windows on a living room.",
+    "prob": 0.11331,
+    "match": 0.13405
+   },
+   {
+    "caption": "A living room has two round coffee tables.",
+    "prob": 0.05866,
+    "match": 0.0742
+   },
+   {
+    "caption": "A clean living room is seen in this image.",
+    "prob": 0.04679,
+    "match": 0.06009
+   },
+   {
+    "caption": "A living room area with two chairs and a couch.",
+    "prob": 0.04648,
+    "match": 0.05971
+   },
+   {
+    "caption": "Tyhis is a living room with a carpet floor.",
+    "prob": 0.04093,
+    "match": 0.05296
+   },
+   {
+    "caption": "THERE IS AN IMAGE OF A LIVING ROOM WITH A COUCH.",
+    "prob": 0.03599,
+    "match": 0.04686
+   },
+   {
+    "caption": "A living room that is very nice and clean.",
+    "prob": 0.03168,
+    "match": 0.04149
+   },
+   {
+    "caption": "A living room is shown with couches and a table.",
+    "prob": 0.03105,
+    "match": 0.0407
+   },
+   {
+    "caption": "Two living room sofas with pillows on them.",
+    "prob": 0.02919,
+    "match": 0.03835
+   }
+  ]
+ },
+ {
+  "image": "examples/butterfly.jpg",
+  "scores": [
+   {
+    "caption": "A close-up image of the pollen of a plant.",
+    "prob": 0.20602,
+    "match": 0.00265
+   },
+   {
+    "caption": "A close up of a bird of prey.",
+    "prob": 0.12326,
+    "match": 0.00158
+   },
+   {
+    "caption": "A vase filled with yellow and purple flowers.",
+    "prob": 0.07243,
+    "match": 0.00093
+   },
+   {
+    "caption": "A close up of a bird behind a window.",
+    "prob": 0.02811,
+    "match": 0.00036
+   },
+   {
+    "caption": "A colorful bird that is sitting on a branch.",
+    "prob": 0.02483,
+    "match": 0.00032
+   },
+   {
+    "caption": "There is a picture of an outside territory.",
+    "prob": 0.02239,
+    "match": 0.00029
+   },
+   {
+    "caption": "A close up of a vase with many flowers.",
+    "prob": 0.02211,
+    "match": 0.00028
+   },
+   {
+    "caption": "A close up of a clock on a tower.",
+    "prob": 0.01715,
+    "match": 0.00022
+   },
+   {
+    "caption": "A close up of a cat wearing a tie.",
+    "prob": 0.01653,
+    "match": 0.00021
+   },
+   {
+    "caption": "A sign that has a golden eagle on it.",
+    "prob": 0.01611,
+    "match": 0.00021
+   }
+  ]
+ },
+ {
+  "image": "examples/cats.jpg",
+  "scores": [
+   {
+    "caption": "A close up of two cats laying on a couch.",
+    "prob": 0.30203,
+    "match": 0.60004
+   },
+   {
+    "caption": "Two cats are laying on a large couch.",
+    "prob": 0.16274,
+    "match": 0.44701
+   },
+   {
+    "caption": "A cat in a bed sleeping next to another cat.",
+    "prob": 0.12676,
+    "match": 0.38636
+   },
+   {
+    "caption": "A cat laying on a couch with a remote.",
+    "prob": 0.09974,
+    "match": 0.3313
+   },
+   {
+    "caption": "Two cats lying on top of an unmade bed.",
+    "prob": 0.08022,
+    "match": 0.28493
+   },
+   {
+    "caption": "Two grey tabby cats resting on a blue blanket.",
+    "prob": 0.0491,
+    "match": 0.19606
+   },
+   {
+    "caption": "Two cats with the same fur pattern looking up.",
+    "prob": 0.04226,
+    "match": 0.17349
+   },
+   {
+    "caption": "Two cats trying to lay in one pet bed.",
+    "prob": 0.0214,
+    "match": 0.09609
+   },
+   {
+    "caption": "A cat watching a car race on television.",
+    "prob": 0.01861,
+    "match": 0.08461
+   },
+   {
+    "caption": "In a living room, 2 cats appear to be playing.",
+    "prob": 0.01359,
+    "match": 0.06325
+   }
+  ]
+ },
+ {
+  "image": "examples/city-streets.jpg",
+  "scores": [
+   {
+    "caption": "The cyclists are stopped at a red light.",
+    "prob": 0.24553,
+    "match": 0.75452
+   },
+   {
+    "caption": "This is people riding bikes in the traffic.",
+    "prob": 0.11055,
+    "match": 0.58052
+   },
+   {
+    "caption": "People riding bikes among cars and buses.",
+    "prob": 0.10407,
+    "match": 0.56576
+   },
+   {
+    "caption": "A guy riding a bike following a car.",
+    "prob": 0.10129,
+    "match": 0.55908
+   },
+   {
+    "caption": "People riding on their bikes down the road.",
+    "prob": 0.0495,
+    "match": 0.38257
+   },
+   {
+    "caption": "Multiple people on bicycles on a busy street.",
+    "prob": 0.03589,
+    "match": 0.30999
+   },
+   {
+    "caption": "A group of people in a street on bicycles.",
+    "prob": 0.0341,
+    "match": 0.29919
+   },
+   {
+    "caption": "People are riding bikes on a street.",
+    "prob": 0.03165,
+    "match": 0.2838
+   },
+   {
+    "caption": "A host of vehicles at a traffic light waiting.",
+    "prob": 0.02702,
+    "match": 0.25278
+   },
+   {
+    "caption": "Some guys riding some bikes down the road.",
+    "prob": 0.02203,
+    "match": 0.21617
+   }
+  ]
+ },
+ {
+  "image": "examples/football-match.jpg",
+  "scores": [
+   {
+    "caption": "Two men chasing a soccer ball on the field.",
+    "prob": 0.15803,
+    "match": 0.11578
+   },
+   {
+    "caption": "There are two people on the field playing soccer.",
+    "prob": 0.12396,
+    "match": 0.09315
+   },
+   {
+    "caption": "A group of men playing soccer on a field.",
+    "prob": 0.09131,
+    "match": 0.07034
+   },
+   {
+    "caption": "A group of men on a field playing soccer.",
+    "prob": 0.09096,
+    "match": 0.07008
+   },
+   {
+    "caption": "Some men running on a field with a soccer ball.",
+    "prob": 0.07073,
+    "match": 0.05536
+   },
+   {
+    "caption": "A man kicking a soccer ball on a field.",
+    "prob": 0.06535,
+    "match": 0.05137
+   },
+   {
+    "caption": "A couple of guys playing a soccer game.",
+    "prob": 0.05711,
+    "match": 0.04518
+   },
+   {
+    "caption": "Soccer players contending over a soccer ball in match.",
+    "prob": 0.04935,
+    "match": 0.03929
+   },
+   {
+    "caption": "Two male teams playing soccer against each other.",
+    "prob": 0.03932,
+    "match": 0.03155
+   },
+   {
+    "caption": "A soccer playing kicking around a soccer ball.",
+    "prob": 0.03564,
+    "match": 0.02868
+   }
+  ]
+ },
+ {
+  "image": "examples/tiger.jpg",
+  "scores": [
+   {
+    "caption": "Here is a image of an zoo animals.",
+    "prob": 0.50784,
+    "match": 0.08438
+   },
+   {
+    "caption": "A zebra that is lying down in the dirt.",
+    "prob": 0.12148,
+    "match": 0.02157
+   },
+   {
+    "caption": "A bear that is laying on some grass.",
+    "prob": 0.04747,
+    "match": 0.00854
+   },
+   {
+    "caption": "A cat that is siting on the ground.",
+    "prob": 0.04482,
+    "match": 0.00807
+   },
+   {
+    "caption": "A few different animals are in the wild.",
+    "prob": 0.03133,
+    "match": 0.00565
+   },
+   {
+    "caption": "A panda bear that is sitting in a tree.",
+    "prob": 0.01893,
+    "match": 0.00342
+   },
+   {
+    "caption": "A cat that is standing in the grass.",
+    "prob": 0.01489,
+    "match": 0.00269
+   },
+   {
+    "caption": "A bear that is laying down in the grass.",
+    "prob": 0.01163,
+    "match": 0.00211
+   },
+   {
+    "caption": "A cat that is laying down in the grass.",
+    "prob": 0.00974,
+    "match": 0.00176
+   },
+   {
+    "caption": "A group of animals that is sitting in the dirt.",
+    "prob": 0.0089,
+    "match": 0.00161
+   }
+  ]
+ }
+]

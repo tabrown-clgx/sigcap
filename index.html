@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SigLIP Captioning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SigLIP Captioning
+      <details class="help"><summary title="How it works">?</summary>
+        <p>No caption generator: an embedding-only model (SigLIP) compares your photo to a bank of 10,000 human-written <a href="https://cocodataset.org" target="_blank">COCO</a> captions and picks the closest one.</p>
+      </details>
+    </h1>
+    <details class="caption-list"><summary id="captionCount">Caption bank</summary>
+      <input id="captionFilter" type="search" placeholder="Filter…">
+      <ol id="captionItems"></ol>
+    </details>
+  </header>
+
+  <main>
+    <section>
+      <h2>Examples <span class="tip" title="Pre-computed results, nothing to download.">ⓘ</span></h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <section>
+      <h2>Try your own <span class="tip" title="Runs entirely in your browser. Your photo never leaves your device.">🔒</span></h2>
+      <p class="muted">100% private — runs in your browser. Downloads a ~100&nbsp;MB image model once.</p>
+      <label class="btn">Choose photo<input type="file" id="file" accept="image/*" hidden></label>
+      <details class="custom"><summary title="Adds a ~100 MB text model download">Add your own captions</summary>
+        <textarea id="custom" rows="4" placeholder="One caption per line"></textarea>
+      </details>
+      <div id="status" class="muted"></div>
+    </section>
+
+    <section id="result" hidden>
+      <img id="preview" alt="">
+      <div>
+        <p id="caption" class="caption"></p>
+        <ol id="scores" class="scores" title="Relative confidence across captions. Hover a row for the raw SigLIP score."></ol>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
