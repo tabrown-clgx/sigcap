@@ -29,9 +29,6 @@
       <h2>Try your own <span class="tip" title="Runs entirely in your browser. Your photo never leaves your device.">🔒</span></h2>
       <p class="muted">100% private — runs in your browser. Downloads a ~100&nbsp;MB image model once.</p>
       <label class="btn">Choose photo<input type="file" id="file" accept="image/*" hidden></label>
-      <details class="custom"><summary title="Adds a ~100 MB text model download">Add your own captions</summary>
-        <textarea id="custom" rows="4" placeholder="One caption per line"></textarea>
-      </details>
       <div id="status" class="muted"></div>
     </section>
 
@@ -40,6 +37,12 @@
       <div>
         <p id="caption" class="caption"></p>
         <ol id="scores" class="scores" title="Relative confidence across captions. Hover a row for the raw SigLIP score."></ol>
+        <details class="custom"><summary title="First use downloads a ~100 MB text model">+ Add your own captions</summary>
+          <textarea id="custom" rows="3" placeholder="One caption per line"></textarea>
+          <button id="addCustom" class="btn">Add</button>
+        </details>
+        <div id="chips" class="chips"></div>
+        <div id="customStatus" class="muted"></div>
       </div>
     </section>
   </main>

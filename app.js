@@ -3,7 +3,9 @@ import { normalize, score, prepText } from './score.js';
 
 const $ = (id) => document.getElementById(id);
 const captionsMeta = fetch('captions.json').then((r) => r.json());
+const custom = new Map(); // caption -> embedding
 let bank, lib, vision, text;
+let current; // { src, emb, scores? }
 
 async function getBank() {
   if (bank) return bank;
@@ -22,13 +24,15 @@ async function getLib() {
   return lib;
 }
 
-const progress = {};
-const progress_callback = (p) => {
-  if (p.status !== 'progress') return;
-  progress[p.file] = p;
-  const loaded = Object.values(progress).reduce((a, x) => a + x.loaded, 0);
-  const total = Object.values(progress).reduce((a, x) => a + x.total, 0);
-  $('status').textContent = `Downloading model… ${Math.round((loaded / total) * 100)}%`;
+const progressTo = (el) => {
+  const progress = {};
+  return (p) => {
+    if (p.status !== 'progress') return;
+    progress[p.file] = p;
+    const loaded = Object.values(progress).reduce((a, x) => a + x.loaded, 0);
+    const total = Object.values(progress).reduce((a, x) => a + x.total, 0);
+    el.textContent = `Downloading model… ${Math.round((loaded / total) * 100)}%`;
+  };
 };
 
 async function getVision() {
@@ -36,7 +40,7 @@ async function getVision() {
   const { AutoImageProcessor, SiglipVisionModel, RawImage } = await getLib();
   const [processor, model] = await Promise.all([
     AutoImageProcessor.from_pretrained(MODEL),
-    SiglipVisionModel.from_pretrained(MODEL, { dtype: VISION_DTYPE, progress_callback }),
+    SiglipVisionModel.from_pretrained(MODEL, { dtype: VISION_DTYPE, progress_callback: progressTo($('status')) }),
   ]);
   vision = async (url) => normalize((await model(await processor(await RawImage.fromURL(url)))).pooler_output.data);
   return vision;
@@ -47,43 +51,85 @@ async function getText() {
   const { AutoTokenizer, SiglipTextModel } = await getLib();
   const [tokenizer, model] = await Promise.all([
     AutoTokenizer.from_pretrained(MODEL),
-    SiglipTextModel.from_pretrained(MODEL, { dtype: TEXT_DTYPE, progress_callback }),
+    SiglipTextModel.from_pretrained(MODEL, { dtype: TEXT_DTYPE, progress_callback: progressTo($('customStatus')) }),
   ]);
-  const cache = new Map();
   text = async (captions) => {
-    const todo = captions.filter((c) => !cache.has(c));
-    if (todo.length) {
-      const { pooler_output } = await model(tokenizer(todo.map(prepText), { padding: 'max_length', truncation: true, max_length: 64 }));
-      todo.forEach((c, i) => cache.set(c, normalize(pooler_output.data.subarray(i * DIM, (i + 1) * DIM))));
-    }
-    return captions.map((c) => cache.get(c));
+    const { pooler_output } = await model(tokenizer(captions.map(prepText), { padding: 'max_length', truncation: true, max_length: 64 }));
+    return captions.map((_, i) => normalize(pooler_output.data.subarray(i * DIM, (i + 1) * DIM)));
   };
   return text;
 }
 
-async function withCustom(base, custom) {
-  if (!custom.length) return base;
-  const embs = await (await getText())(custom);
-  const vecs = new Float32Array(base.vecs.length + custom.length * DIM);
+async function fullBank() {
+  const base = await getBank();
+  if (!custom.size) return base;
+  const vecs = new Float32Array(base.vecs.length + custom.size * DIM);
   vecs.set(base.vecs);
-  embs.forEach((e, i) => vecs.set(e, base.vecs.length + i * DIM));
-  return { ...base, captions: [...base.captions, ...custom.map((c) => `★ ${c}`)], vecs };
+  [...custom.values()].forEach((e, i) => vecs.set(e, base.vecs.length + i * DIM));
+  return { ...base, captions: [...base.captions, ...[...custom.keys()].map((c) => `★ ${c}`)], vecs };
 }
 
-function show(src, scores) {
-  $('result').hidden = false;
-  $('preview').src = src;
+function render(scores) {
   $('caption').textContent = scores[0].caption;
   $('scores').innerHTML = '';
-  for (const { caption, prob, match } of scores.slice(0, 5)) {
+  const rows = scores.slice(0, 5).map((s, i) => ({ ...s, rank: i + 1 }));
+  scores.forEach((s, i) => { if (i >= 5 && s.caption.startsWith('★')) rows.push({ ...s, rank: i + 1 }); });
+  for (const { caption, prob, match, rank } of rows) {
     const li = document.createElement('li');
-    li.title = `Raw SigLIP match: ${(match * 100).toFixed(2)}%`;
-    li.innerHTML = `<span></span><span class="bar"><i style="width:${prob * 100}%"></i></span><span class="pct">${(prob * 100).toFixed(1)}%</span>`;
+    li.title = `Rank #${rank}. Raw SigLIP match: ${(match * 100).toFixed(2)}%`;
+    li.classList.toggle('mine', caption.startsWith('★'));
+    li.classList.toggle('gap', rank > 5);
+    li.innerHTML = `<span></span><span class="bar"><i style="width:${prob * 100}%"></i></span><span class="pct">${rank > 5 ? `#${rank}` : `${(prob * 100).toFixed(1)}%`}</span>`;
     li.firstChild.textContent = caption;
     $('scores').append(li);
   }
+}
+
+// Score the current photo; precomputed example scores are used when there are no custom captions.
+async function rescore() {
+  if (!current) return;
+  if (!custom.size && current.scores) return render(current.scores);
+  render(score(current.emb, await fullBank(), Infinity));
+}
+
+async function show(item) {
+  current = item;
+  $('result').hidden = false;
+  $('preview').src = item.src;
+  await rescore();
   $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+
+function renderChips() {
+  $('chips').replaceChildren(...[...custom.keys()].map((c) => {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = `★ ${c}`;
+    const x = Object.assign(document.createElement('button'), { textContent: '×', title: 'Remove' });
+    x.onclick = () => { custom.delete(c); renderChips(); rescore(); };
+    chip.append(x);
+    return chip;
+  }));
+}
+
+$('addCustom').onclick = async () => {
+  const lines = [...new Set($('custom').value.split('\n').map((s) => s.trim()).filter((s) => s && !custom.has(s)))];
+  if (!lines.length) return;
+  const btn = $('addCustom');
+  btn.disabled = true;
+  try {
+    $('customStatus').textContent = 'Loading text model…';
+    const embs = await (await getText())(lines);
+    lines.forEach((c, i) => custom.set(c, embs[i]));
+    $('custom').value = '';
+    renderChips();
+    await rescore();
+    $('customStatus').textContent = `Added ${lines.length} caption${lines.length > 1 ? 's' : ''} ★ — also used for other photos.`;
+  } catch (err) {
+    $('customStatus').textContent = `Error: ${err.message}`;
+  }
+  btn.disabled = false;
+};
 
 const clearActive = () => document.querySelectorAll('.gallery img').forEach((i) => i.classList.remove('active'));
 
@@ -96,7 +142,7 @@ async function loadGallery() {
     img.onclick = () => {
       clearActive();
       img.classList.add('active');
-      show(ex.image, ex.scores);
+      show({ src: ex.image, emb: Float32Array.from(ex.emb), scores: ex.scores });
     };
     $('gallery').append(img);
   }
@@ -119,15 +165,13 @@ $('file').onchange = async (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const url = URL.createObjectURL(file);
-  const custom = [...new Set($('custom').value.split('\n').map((s) => s.trim()).filter(Boolean))];
   try {
     $('status').textContent = 'Loading model…';
-    const [embed, base] = await Promise.all([getVision(), getBank()]);
-    const b = await withCustom(base, custom);
+    const embed = await getVision();
     $('status').textContent = 'Analyzing…';
-    const scores = score(await embed(url), b);
+    const emb = await embed(url);
     clearActive();
-    show(url, scores);
+    await show({ src: url, emb });
     $('status').textContent = '';
   } catch (err) {
     $('status').textContent = `Error: ${err.message}`;

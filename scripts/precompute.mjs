@@ -68,8 +68,9 @@ const out = [];
 const FIRST = 'living-room.webp'; // shown first in the gallery
 for (const f of readdirSync('examples').filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort((a, b) => (b === FIRST) - (a === FIRST))) {
   const { pooler_output } = await vision(await processor(await RawImage.read(`examples/${f}`)));
-  const scores = score(normalize(pooler_output.data), bank, 10);
-  out.push({ image: `examples/${f}`, scores: scores.map((s) => ({ ...s, prob: +s.prob.toFixed(5), match: +s.match.toFixed(5) })) });
+  const emb = normalize(pooler_output.data);
+  const scores = score(emb, bank, 10);
+  out.push({ image: `examples/${f}`, emb: Array.from(emb, (x) => +x.toFixed(4)), scores: scores.map((s) => ({ ...s, prob: +s.prob.toFixed(5), match: +s.match.toFixed(5) })) });
   console.log(f, '→', scores[0].caption);
 }
-writeFileSync('examples/examples.json', JSON.stringify(out, null, 1));
+writeFileSync('examples/examples.json', JSON.stringify(out));

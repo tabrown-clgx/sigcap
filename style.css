@@ -30,3 +30,10 @@ h2 { font-size:1.1rem; margin:1.5rem 0 .5rem; }
 .custom { margin:.75rem 0; font-size:.9rem; }
 .custom summary { cursor:pointer; color:var(--muted); }
 textarea { width:100%; margin-top:.5rem; font:inherit; padding:.5rem; border-radius:8px; border:1px solid #ddd; }
+.custom .btn { border:0; font:inherit; margin-top:.4rem; padding:.35rem .9rem; }
+.btn:disabled { opacity:.5; cursor:wait; }
+.chips { display:flex; flex-wrap:wrap; gap:.35rem; margin:.5rem 0; }
+.chip { background:#eef2ff; color:var(--accent); border-radius:999px; padding:.15rem .3rem .15rem .6rem; font-size:.8rem; }
+.chip button { border:0; background:none; color:inherit; cursor:pointer; font-size:.9rem; }
+.scores li.mine { font-weight:600; color:var(--accent); }
+.scores li.gap { border-top:1px dashed #ddd; padding-top:.3rem; }
